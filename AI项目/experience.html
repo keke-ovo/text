@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>工作经历 - 李东轩</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+            color: #2c3e50; background: #f8f9fa; line-height: 1.8;
+        }
+        a { text-decoration: none; color: inherit; }
+
+        /* Navbar */
+        .navbar {
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+            background: rgba(255,255,255,0.95); backdrop-filter: blur(10px);
+            box-shadow: 0 1px 12px rgba(0,0,0,0.08);
+        }
+        .navbar .inner {
+            max-width: 1200px; margin: 0 auto;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 16px 24px;
+        }
+        .navbar .logo { font-size: 1.3rem; font-weight: 700; color: #1a5276; letter-spacing: 1px; }
+        .navbar nav { display: flex; gap: 32px; }
+        .navbar nav a {
+            font-size: 0.95rem; font-weight: 500; color: #555;
+            padding: 6px 0; border-bottom: 2px solid transparent;
+            transition: all 0.25s;
+        }
+        .navbar nav a:hover, .navbar nav a.active { color: #1a5276; border-bottom-color: #1a5276; }
+        .menu-toggle { display: none; font-size: 1.6rem; cursor: pointer; color: #1a5276; background: none; border: none; }
+
+        /* Page Header */
+        .page-header {
+            padding: 120px 24px 60px;
+            background: linear-gradient(135deg, #0b1e33 0%, #1a5276 100%);
+            text-align: center; color: #fff;
+        }
+        .page-header h1 { font-size: 2.5rem; font-weight: 700; margin-bottom: 8px; }
+        .page-header p { font-size: 1.1rem; opacity: 0.8; }
+
+        /* Section */
+        section { padding: 80px 24px; }
+        .section-inner { max-width: 900px; margin: 0 auto; }
+
+        /* Timeline */
+        .timeline { position: relative; padding-left: 50px; }
+        .timeline::before {
+            content: ""; position: absolute; left: 19px; top: 0; bottom: 0;
+            width: 3px; background: linear-gradient(180deg, #1a5276, #3498db, #2ecc71);
+            border-radius: 2px;
+        }
+        .exp-card {
+            position: relative; background: #fff; padding: 40px; border-radius: 16px;
+            margin-bottom: 40px; box-shadow: 0 2px 16px rgba(0,0,0,0.04);
+            transition: all 0.3s;
+        }
+        .exp-card:hover { transform: translateX(6px); box-shadow: 0 8px 28px rgba(0,0,0,0.1); }
+        .exp-card::before {
+            content: ""; position: absolute; left: -38px; top: 36px;
+            width: 16px; height: 16px; border-radius: 50%;
+            background: #1a5276; border: 4px solid #dce4ec;
+        }
+        .exp-card:nth-child(2)::before { background: #2980b9; }
+        .exp-card:nth-child(3)::before { background: #27ae60; }
+        .exp-card .year {
+            display: inline-block; font-size: 0.85rem; font-weight: 700; color: #fff;
+            background: #1a5276; padding: 6px 16px; border-radius: 20px; margin-bottom: 16px;
+        }
+        .exp-card:nth-child(2) .year { background: #2980b9; }
+        .exp-card:nth-child(3) .year { background: #27ae60; }
+        .exp-card h3 { font-size: 1.3rem; color: #1a1a2e; margin-bottom: 4px; }
+        .exp-card .company { font-size: 1rem; color: #777; margin-bottom: 16px; }
+        .exp-card .duty { color: #555; font-size: 0.98rem; line-height: 1.9; }
+        .exp-card .highlights { margin-top: 16px; padding: 20px; background: #f8f9fa; border-radius: 10px; }
+        .exp-card .highlights h4 { font-size: 0.9rem; color: #1a5276; margin-bottom: 8px; }
+        .exp-card .highlights ul { list-style: none; }
+        .exp-card .highlights ul li {
+            padding: 4px 0; color: #555; font-size: 0.92rem;
+            padding-left: 18px; position: relative;
+        }
+        .exp-card .highlights ul li::before {
+            content: "✓"; position: absolute; left: 0; color: #27ae60; font-weight: 700;
+        }
+
+        /* Back link */
+        .back-home {
+            display: inline-flex; align-items: center; gap: 6px; color: #1a5276;
+            font-weight: 600; transition: all 0.25s; margin-bottom: 16px;
+        }
+        .back-home:hover { gap: 10px; color: #0d3b5e; }
+
+        /* Stats */
+        .stats-row { display: flex; gap: 24px; flex-wrap: wrap; margin-bottom: 48px; }
+        .stat-item {
+            flex: 1; min-width: 180px; background: #fff; padding: 28px;
+            border-radius: 12px; text-align: center; box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+        }
+        .stat-item .num { font-size: 2.5rem; font-weight: 700; color: #1a5276; }
+        .stat-item .label { font-size: 0.9rem; color: #888; margin-top: 4px; }
+
+        /* Footer */
+        .page-footer {
+            text-align: center; padding: 40px 24px; background: #0b1e33; color: rgba(255,255,255,0.5);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .navbar nav { display: none; flex-direction: column; position: absolute;
+                top: 100%; left: 0; right: 0; background: #fff; padding: 16px 24px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.1); gap: 16px;
+            }
+            .navbar nav.open { display: flex; }
+            .menu-toggle { display: block; }
+            .page-header h1 { font-size: 1.8rem; }
+            .exp-card { padding: 24px; }
+            .timeline { padding-left: 36px; }
+            .exp-card::before { left: -28px; top: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="inner">
+            <a href="cloude.html" class="logo">🏗️ 李东轩</a>
+            <button class="menu-toggle" onclick="toggleMenu()" aria-label="菜单">☰</button>
+            <nav id="nav">
+                <a href="cloude.html">首页</a>
+                <a href="about.html">个人介绍</a>
+                <a href="skills.html">专业技能</a>
+                <a href="experience.html" class="active">工作经历</a>
+                <a href="contact.html">联系方式</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1>工作经历</h1>
+        <p>10+ 年工程造价从业经验 · 参与项目总造价超30亿元</p>
+    </div>
+
+    <section>
+        <div class="section-inner">
+            <a href="cloude.html" class="back-home">← 返回主页</a>
+
+            <!-- Stats -->
+            <div class="stats-row">
+                <div class="stat-item">
+                    <div class="num">10+</div>
+                    <div class="label">从业年限</div>
+                </div>
+                <div class="stat-item">
+                    <div class="num">50+</div>
+                    <div class="label">参与项目</div>
+                </div>
+                <div class="stat-item">
+                    <div class="num">30亿+</div>
+                    <div class="label">累计造价规模</div>
+                </div>
+                <div class="stat-item">
+                    <div class="num">3</div>
+                    <div class="label">执业资格证书</div>
+                </div>
+            </div>
+
+            <!-- Timeline -->
+            <div class="timeline">
+                <div class="exp-card">
+                    <span class="year">2020 — 至今</span>
+                    <h3>资深造价工程师</h3>
+                    <p class="company">某知名工程造价咨询公司</p>
+                    <p class="duty">
+                        担任项目负责人，带领5人造价团队，全面负责大型商业综合体及高层住宅项目的全过程造价管理。统筹工程量清单编制、招标控制价、进度款审核及竣工结算工作。
+                    </p>
+                    <div class="highlights">
+                        <h4>🏆 主要业绩</h4>
+                        <ul>
+                            <li>主导完成3个商业综合体（总建筑面积超50万㎡）的全过程造价咨询</li>
+                            <li>通过精细化成本管控为项目累计节约成本超8000万元</li>
+                            <li>建立公司内部电气安装材料价格数据库，提升报价效率30%</li>
+                            <li>培养2名初级造价员成长为独立项目负责人</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="exp-card">
+                    <span class="year">2016 — 2020</span>
+                    <h3>造价工程师</h3>
+                    <p class="company">某建设集团有限公司</p>
+                    <p class="duty">
+                        负责土建及安装工程的投标报价编制、施工阶段成本控制、进度款审核及竣工结算。深入施工现场，精准掌握各工序实际成本，为公司决策提供可靠数据支撑。
+                    </p>
+                    <div class="highlights">
+                        <h4>🏆 主要业绩</h4>
+                        <ul>
+                            <li>累计完成投标报价项目80余个，中标率超行业平均水平15%</li>
+                            <li>负责的某住宅小区项目（12万㎡）结算审减率达8%，节约成本超2000万元</li>
+                            <li>编制公司内部《安装工程造价实操手册》，沿用至今</li>
+                            <li>连续3年获评公司"优秀员工"</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="exp-card">
+                    <span class="year">2013 — 2016</span>
+                    <h3>助理造价工程师</h3>
+                    <p class="company">某建筑设计院</p>
+                    <p class="duty">
+                        参与工程概预算编制及设计阶段成本优化工作，协助主建造价师完成多个项目的投资估算与初步设计概算。在此期间打下了扎实的造价专业基础。
+                    </p>
+                    <div class="highlights">
+                        <h4>🏆 主要业绩</h4>
+                        <ul>
+                            <li>参与20余个项目的设计概算编制，涵盖住宅、学校、医院等类型</li>
+                            <li>熟练运用广联达、鲁班等造价软件，通过广联达高级认证</li>
+                            <li>考取国家注册造价工程师资格证书</li>
+                            <li>获评年度"最佳新人"</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="page-footer">
+        <p>© 2026 李东轩 · 造价工程师个人主页  |  <a href="cloude.html" style="color:rgba(255,255,255,0.7);">返回主页</a></p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('nav').classList.toggle('open');
+        }
+    </script>
+</body>
+</html>

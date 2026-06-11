@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人主页 - 工程师 · 造价员</title>
+    <style>
+        /* ========== Reset & Base ========== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+            color: #2c3e50;
+            background: #f8f9fa;
+            line-height: 1.8;
+        }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* ========== Navigation ========== */
+        .navbar {
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 1px 12px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+        .navbar .inner {
+            max-width: 1200px; margin: 0 auto;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 16px 24px;
+        }
+        .navbar .logo { font-size: 1.3rem; font-weight: 700; color: #1a5276; letter-spacing: 1px; }
+        .navbar nav { display: flex; gap: 32px; }
+        .navbar nav a {
+            font-size: 0.95rem; font-weight: 500; color: #555;
+            padding: 6px 0; border-bottom: 2px solid transparent;
+            transition: all 0.25s;
+        }
+        .navbar nav a:hover { color: #1a5276; border-bottom-color: #1a5276; }
+        .menu-toggle { display: none; font-size: 1.6rem; cursor: pointer; color: #1a5276; background: none; border: none; }
+
+        /* ========== Hero ========== */
+        .hero {
+            min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(135deg, #0b1e33 0%, #1a3c5e 30%, #1a5276 60%, #1f6f8b 100%);
+            position: relative; overflow: hidden; text-align: center; color: #fff; padding: 100px 24px;
+        }
+        .hero::before {
+            content: ""; position: absolute; inset: 0;
+            background:
+                radial-gradient(circle at 20% 30%, rgba(255,255,255,0.04) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(255,255,255,0.06) 0%, transparent 50%);
+        }
+        .hero .pattern {
+            position: absolute; inset: 0; opacity: 0.04;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.3) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.3) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+        .hero .content { position: relative; z-index: 1; max-width: 800px; }
+        .hero .avatar {
+            width: 140px; height: 140px; border-radius: 50%; object-fit: cover;
+            border: 4px solid rgba(255,255,255,0.4); margin-bottom: 32px;
+            background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center;
+            font-size: 3rem; margin-left: auto; margin-right: auto;
+        }
+        .hero h1 { font-size: 3rem; font-weight: 700; margin-bottom: 12px; letter-spacing: 2px; }
+        .hero .title { font-size: 1.2rem; font-weight: 300; opacity: 0.85; margin-bottom: 8px; }
+        .hero .subtitle { font-size: 1rem; font-weight: 300; opacity: 0.7; margin-bottom: 36px; }
+        .hero .badges { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+        .hero .badge {
+            padding: 10px 24px; border-radius: 50px; font-size: 0.9rem; font-weight: 500;
+            background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25);
+            backdrop-filter: blur(4px); transition: all 0.3s;
+        }
+        .hero .badge:hover { background: rgba(255,255,255,0.22); transform: translateY(-2px); }
+
+        /* ========== Sections ========== */
+        section { padding: 100px 24px; }
+        .section-inner { max-width: 1000px; margin: 0 auto; }
+        .section-label {
+            display: inline-block; font-size: 0.85rem; font-weight: 600; letter-spacing: 3px;
+            color: #1a5276; text-transform: uppercase; margin-bottom: 8px;
+        }
+        .section-title { font-size: 2.2rem; font-weight: 700; margin-bottom: 48px; color: #1a1a2e; }
+
+        /* ========== About ========== */
+        #about { background: #fff; }
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .about-text p { margin-bottom: 18px; color: #555; font-size: 1.05rem; }
+        .about-info { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .info-card {
+            background: #f0f4f8; padding: 28px; border-radius: 12px;
+            text-align: center; transition: all 0.3s;
+        }
+        .info-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+        .info-card .icon { font-size: 2rem; margin-bottom: 10px; }
+        .info-card h4 { font-size: 0.95rem; color: #1a5276; margin-bottom: 4px; }
+        .info-card p { font-size: 0.88rem; color: #777; }
+
+        /* ========== Skills ========== */
+        #skills { background: #f8f9fa; }
+        .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+        .skill-card {
+            background: #fff; padding: 40px 28px; border-radius: 16px;
+            text-align: center; transition: all 0.35s;
+            box-shadow: 0 2px 16px rgba(0,0,0,0.04);
+            position: relative; overflow: hidden;
+        }
+        .skill-card::before {
+            content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+            transition: height 0.3s;
+        }
+        .skill-card:hover { transform: translateY(-6px); box-shadow: 0 12px 32px rgba(0,0,0,0.1); }
+        .skill-card:hover::before { height: 6px; }
+        .skill-card.cost::before { background: linear-gradient(90deg, #e67e22, #f39c12); }
+        .skill-card.civil::before { background: linear-gradient(90deg, #2980b9, #3498db); }
+        .skill-card.elec::before { background: linear-gradient(90deg, #27ae60, #2ecc71); }
+        .skill-icon { font-size: 3rem; margin-bottom: 18px; }
+        .skill-card h3 { font-size: 1.2rem; margin-bottom: 12px; color: #1a1a2e; }
+        .skill-card .skill-desc { font-size: 0.92rem; color: #666; line-height: 1.7; }
+        .skill-meter {
+            margin-top: 20px; height: 6px; border-radius: 3px; background: #e9ecef;
+            overflow: hidden;
+        }
+        .skill-meter .fill {
+            height: 100%; border-radius: 3px; transition: width 1.2s ease;
+        }
+        .fill.cost { background: linear-gradient(90deg, #e67e22, #f39c12); width: 95%; }
+        .fill.civil { background: linear-gradient(90deg, #2980b9, #3498db); width: 90%; }
+        .fill.elec { background: linear-gradient(90deg, #27ae60, #2ecc71); width: 88%; }
+
+        /* ========== Experience ========== */
+        #experience { background: #fff; }
+        .timeline { position: relative; padding-left: 40px; }
+        .timeline::before {
+            content: ""; position: absolute; left: 14px; top: 8px; bottom: 8px;
+            width: 2px; background: #dce4ec;
+        }
+        .timeline-item { position: relative; margin-bottom: 44px; display: block; color: inherit; }
+        .timeline-item::before {
+            content: ""; position: absolute; left: -30px; top: 6px;
+            width: 12px; height: 12px; border-radius: 50%;
+            background: #1a5276; border: 3px solid #dce4ec;
+        }
+        .timeline-item .year {
+            font-size: 0.85rem; font-weight: 600; color: #1a5276; margin-bottom: 4px;
+        }
+        .timeline-item h3 { font-size: 1.15rem; color: #1a1a2e; margin-bottom: 4px; }
+        .timeline-item .company { font-size: 0.95rem; color: #777; margin-bottom: 8px; }
+        .timeline-item p { color: #555; font-size: 0.95rem; }
+
+        /* ========== Contact ========== */
+        #contact { background: #0b1e33; color: #fff; text-align: center; }
+        #contact .section-label { color: #5dade2; }
+        #contact .section-title { color: #fff; }
+        .contact-cards { display: flex; gap: 28px; justify-content: center; flex-wrap: wrap; margin-bottom: 40px; }
+        .contact-card {
+            background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+            padding: 28px 36px; border-radius: 12px; min-width: 180px;
+            transition: all 0.3s;
+        }
+        .contact-card:hover { background: rgba(255,255,255,0.12); transform: translateY(-3px); }
+        .contact-card .c-icon { font-size: 2rem; margin-bottom: 10px; }
+        .contact-card h4 { font-size: 0.85rem; color: #5dade2; margin-bottom: 4px; letter-spacing: 1px; }
+        .contact-card p { font-size: 0.95rem; opacity: 0.85; }
+        .footer-note { font-size: 0.85rem; opacity: 0.5; margin-top: 48px; }
+
+        /* ========== Responsive ========== */
+        @media (max-width: 768px) {
+            .navbar nav { display: none; flex-direction: column; position: absolute;
+                top: 100%; left: 0; right: 0; background: #fff; padding: 16px 24px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.1); gap: 16px;
+            }
+            .navbar nav.open { display: flex; }
+            .menu-toggle { display: block; }
+            .hero h1 { font-size: 2rem; }
+            .hero .title { font-size: 1rem; }
+            .about-grid { grid-template-columns: 1fr; gap: 32px; }
+            .skills-grid { grid-template-columns: 1fr; }
+            .about-info { grid-template-columns: 1fr; }
+            .section-title { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== Navigation ========== -->
+    <header class="navbar">
+        <div class="inner">
+            <div class="logo"><a href="#home">🏗️ 李东轩</a></div>
+            <button class="menu-toggle" onclick="toggleMenu()" aria-label="菜单">☰</button>
+            <nav id="nav">
+                <a href="#home" onclick="closeMenu()">首页</a>
+                <a href="about.html">关于我</a>
+                <a href="about.html">详细介绍</a>
+                <a href="skills.html">专业技能</a>
+                <a href="experience.html">工作经历</a>
+                <a href="contact.html">联系方式</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ========== Hero ========== -->
+    <section id="home" class="hero">
+        <div class="pattern"></div>
+        <div class="content">
+            <div class="avatar">👷</div>
+            <h1>李东轩</h1>
+            <p class="title">资深造价工程师 · 土建 & 电气安装专家</p>
+            <p class="subtitle">十余年工程造价经验，专注土建与电气安装领域，持国家注册造价工程师证书</p>
+            <div class="badges">
+                <a href="skills.html" class="badge">📐 工程造价</a>
+                <a href="skills.html" class="badge">🏗️ 土建工程</a>
+                <a href="skills.html" class="badge">⚡ 电气安装</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== About ========== -->
+    <section id="about">
+        <div class="section-inner">
+            <span class="section-label">About</span>
+            <h2 class="section-title">关于我</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>
+                        我是一名资深造价工程师，拥有<strong>10年以上</strong>工程造价从业经验。熟悉土建工程与电气安装工程的全过程造价管理，包括投资估算、设计概算、施工图预算、竣工结算等各个阶段。
+                    </p>
+                    <p>
+                        工作中我始终秉持<strong>精准、高效、诚信</strong>的职业理念，善于通过精细化成本控制为项目创造价值。曾参与多个大型商业综合体、住宅小区及工业厂房的造价管理工作。
+                    </p>
+                    <p>
+                        不断学习行业新规范、新技术，致力于为客户提供专业、可靠的工程造价咨询服务。
+                    </p>
+                    <a href="about.html" style="display:inline-flex;align-items:center;gap:6px;color:#1a5276;font-weight:600;margin-top:8px;transition:all 0.25s;" onmouseenter="this.style.gap='10px'" onmouseleave="this.style.gap='6px'">了解更多 →</a>
+                </div>
+                <div class="about-info">
+                    <a href="about.html" class="info-card">
+                        <div class="icon">🎓</div>
+                        <h4>资历</h4>
+                        <p>国家注册造价工程师</p>
+                    </a>
+                    <a href="about.html" class="info-card">
+                        <div class="icon">⏳</div>
+                        <h4>经验</h4>
+                        <p>10+ 年从业经验</p>
+                    </a>
+                    <a href="about.html" class="info-card">
+                        <div class="icon">🏢</div>
+                        <h4>项目</h4>
+                        <p>50+ 大型项目</p>
+                    </a>
+                    <a href="about.html" class="info-card">
+                        <div class="icon">📍</div>
+                        <h4>所在地</h4>
+                        <p>中国</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== Skills ========== -->
+    <section id="skills">
+        <div class="section-inner">
+            <span class="section-label">Expertise</span>
+            <h2 class="section-title">专业领域</h2>
+            <div class="skills-grid">
+                <!-- 工程造价 -->
+                <a href="skills.html" class="skill-card cost">
+                    <div class="skill-icon">📐</div>
+                    <h3>工程造价</h3>
+                    <p class="skill-desc">
+                        精通工程量清单编制、招标控制价、投标报价、工程结算审核。熟悉国标清单规范及地方计价定额。
+                    </p>
+                    <div class="skill-meter"><div class="fill cost"></div></div>
+                </a>
+                <!-- 土建工程 -->
+                <a href="skills.html" class="skill-card civil">
+                    <div class="skill-icon">🏗️</div>
+                    <h3>土建工程</h3>
+                    <p class="skill-desc">
+                        擅长建筑、结构、装饰装修工程的造价编制与审核。涵盖住宅、商业、工业建筑等多种类型。
+                    </p>
+                    <div class="skill-meter"><div class="fill civil"></div></div>
+                </a>
+                <!-- 电气安装 -->
+                <a href="skills.html" class="skill-card elec">
+                    <div class="skill-icon">⚡</div>
+                    <h3>电气安装</h3>
+                    <p class="skill-desc">
+                        精通强电、弱电、消防电气、智能化系统等安装工程造价，熟悉电气设备材料市场价格。
+                    </p>
+                    <div class="skill-meter"><div class="fill elec"></div></div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== Experience ========== -->
+    <section id="experience">
+        <div class="section-inner">
+            <span class="section-label">Experience</span>
+            <h2 class="section-title">工作经历</h2>
+            <div class="timeline">
+                <a href="experience.html" class="timeline-item">
+                    <p class="year">2020 — 至今</p>
+                    <h3>资深造价工程师</h3>
+                    <p class="company">某知名工程造价咨询公司</p>
+                    <p>负责大型项目全过程造价管理，带领团队完成多个商业综合体及住宅项目的造价编制与审核工作。</p>
+                </a>
+                <a href="experience.html" class="timeline-item">
+                    <p class="year">2016 — 2020</p>
+                    <h3>造价工程师</h3>
+                    <p class="company">某建设集团有限公司</p>
+                    <p>从事土建及安装工程的投标报价、成本控制、进度款审核及竣工结算工作，累计完成项目造价超20亿元。</p>
+                </a>
+                <a href="experience.html" class="timeline-item">
+                    <p class="year">2013 — 2016</p>
+                    <h3>助理造价工程师</h3>
+                    <p class="company">某建筑设计院</p>
+                    <p>参与工程概预算编制及设计阶段成本优化，熟练运用广联达、鲁班等造价软件。</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== Contact ========== -->
+    <section id="contact">
+        <div class="section-inner">
+            <span class="section-label">Contact</span>
+            <h2 class="section-title">联系方式</h2>
+            <div class="contact-cards">
+                <a href="contact.html" class="contact-card">
+                    <div class="c-icon">📧</div>
+                    <h4>邮箱</h4>
+                    <p>3477782775@qq.com</p>
+                </a>
+                <a href="contact.html" class="contact-card">
+                    <div class="c-icon">📱</div>
+                    <h4>电话</h4>
+                    <p>18856446671</p>
+                </a>
+                <a href="contact.html" class="contact-card">
+                    <div class="c-icon">💬</div>
+                    <h4>微信</h4>
+                    <p>keke-ovo-keke</p>
+                </a>
+            </div>
+            <p class="footer-note">© 2026 李东轩 · 造价工程师个人主页</p>
+        </div>
+    </section>
+
+    <!-- ========== Scripts ========== -->
+    <script>
+        // Mobile menu toggle
+        function toggleMenu() {
+            document.getElementById('nav').classList.toggle('open');
+        }
+        function closeMenu() {
+            document.getElementById('nav').classList.remove('open');
+        }
+
+        // Navbar shadow on scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            navbar.style.boxShadow = window.scrollY > 10
+                ? '0 2px 16px rgba(0,0,0,0.12)'
+                : '0 1px 12px rgba(0,0,0,0.08)';
+        });
+
+        // Skill meter animation on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.querySelectorAll('.fill').forEach(fill => {
+                        const w = fill.style.width;
+                        fill.style.width = '0';
+                        setTimeout(() => { fill.style.width = w; }, 100);
+                    });
+                }
+            });
+        }, { threshold: 0.4 });
+
+        document.querySelectorAll('.skill-card').forEach(card => observer.observe(card));
+    </script>
+</body>
+</html>

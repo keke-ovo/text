@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>联系方式 - 李东轩</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+            color: #2c3e50; background: #f8f9fa; line-height: 1.8;
+        }
+        a { text-decoration: none; color: inherit; }
+
+        /* Navbar */
+        .navbar {
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+            background: rgba(255,255,255,0.95); backdrop-filter: blur(10px);
+            box-shadow: 0 1px 12px rgba(0,0,0,0.08);
+        }
+        .navbar .inner {
+            max-width: 1200px; margin: 0 auto;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 16px 24px;
+        }
+        .navbar .logo { font-size: 1.3rem; font-weight: 700; color: #1a5276; letter-spacing: 1px; }
+        .navbar nav { display: flex; gap: 32px; }
+        .navbar nav a {
+            font-size: 0.95rem; font-weight: 500; color: #555;
+            padding: 6px 0; border-bottom: 2px solid transparent;
+            transition: all 0.25s;
+        }
+        .navbar nav a:hover, .navbar nav a.active { color: #1a5276; border-bottom-color: #1a5276; }
+        .menu-toggle { display: none; font-size: 1.6rem; cursor: pointer; color: #1a5276; background: none; border: none; }
+
+        /* Page Header */
+        .page-header {
+            padding: 120px 24px 60px;
+            background: linear-gradient(135deg, #0b1e33 0%, #1a5276 100%);
+            text-align: center; color: #fff;
+        }
+        .page-header h1 { font-size: 2.5rem; font-weight: 700; margin-bottom: 8px; }
+        .page-header p { font-size: 1.1rem; opacity: 0.8; }
+
+        /* Section */
+        section { padding: 80px 24px; }
+        .section-inner { max-width: 800px; margin: 0 auto; }
+
+        /* Back link */
+        .back-home {
+            display: inline-flex; align-items: center; gap: 6px; color: #1a5276;
+            font-weight: 600; transition: all 0.25s; margin-bottom: 48px;
+        }
+        .back-home:hover { gap: 10px; color: #0d3b5e; }
+
+        /* Contact Cards */
+        .contact-list { display: grid; gap: 24px; }
+        .contact-item {
+            background: #fff; padding: 36px 40px; border-radius: 16px;
+            display: flex; align-items: center; gap: 28px;
+            box-shadow: 0 2px 16px rgba(0,0,0,0.04); transition: all 0.3s;
+            border-left: 5px solid transparent;
+        }
+        .contact-item:hover {
+            transform: translateX(6px); box-shadow: 0 8px 28px rgba(0,0,0,0.1);
+        }
+        .contact-item:nth-child(1) { border-left-color: #e74c3c; }
+        .contact-item:nth-child(2) { border-left-color: #2ecc71; }
+        .contact-item:nth-child(3) { border-left-color: #3498db; }
+        .contact-item .c-icon {
+            font-size: 2.8rem; width: 80px; height: 80px; display: flex;
+            align-items: center; justify-content: center; background: #f0f4f8;
+            border-radius: 50%; flex-shrink: 0;
+        }
+        .contact-item .c-info h3 { font-size: 1.2rem; color: #1a1a2e; margin-bottom: 4px; }
+        .contact-item .c-info .val {
+            font-size: 1.1rem; color: #1a5276; font-weight: 600;
+        }
+        .contact-item .c-info .tip { font-size: 0.85rem; color: #999; margin-top: 4px; }
+
+        /* Copy Button */
+        .copy-btn {
+            margin-left: auto; padding: 10px 20px; background: #f0f4f8; border: none;
+            border-radius: 8px; cursor: pointer; font-size: 0.85rem; color: #1a5276;
+            font-weight: 600; transition: all 0.25s; flex-shrink: 0;
+            font-family: inherit;
+        }
+        .copy-btn:hover { background: #1a5276; color: #fff; }
+        .copy-btn.copied { background: #27ae60; color: #fff; }
+
+        /* QR placeholder */
+        .qr-section { margin-top: 48px; text-align: center; }
+        .qr-section h3 { font-size: 1.2rem; color: #1a1a2e; margin-bottom: 20px; }
+        .qr-box {
+            width: 200px; height: 200px; margin: 0 auto; background: #f0f4f8;
+            border-radius: 16px; display: flex; align-items: center; justify-content: center;
+            font-size: 5rem; border: 2px dashed #dce4ec;
+        }
+
+        /* Footer */
+        .page-footer {
+            text-align: center; padding: 40px 24px; background: #0b1e33; color: rgba(255,255,255,0.5);
+            font-size: 0.85rem; margin-top: 80px;
+        }
+
+        @media (max-width: 768px) {
+            .navbar nav { display: none; flex-direction: column; position: absolute;
+                top: 100%; left: 0; right: 0; background: #fff; padding: 16px 24px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.1); gap: 16px;
+            }
+            .navbar nav.open { display: flex; }
+            .menu-toggle { display: block; }
+            .page-header h1 { font-size: 1.8rem; }
+            .contact-item { flex-direction: column; text-align: center; padding: 28px; }
+            .contact-item .c-icon { margin: 0 auto; }
+            .copy-btn { margin-left: 0; margin-top: 12px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="inner">
+            <a href="cloude.html" class="logo">🏗️ 李东轩</a>
+            <button class="menu-toggle" onclick="toggleMenu()" aria-label="菜单">☰</button>
+            <nav id="nav">
+                <a href="cloude.html">首页</a>
+                <a href="about.html">个人介绍</a>
+                <a href="skills.html">专业技能</a>
+                <a href="experience.html">工作经历</a>
+                <a href="contact.html" class="active">联系方式</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1>联系方式</h1>
+        <p>期待与您合作 · 欢迎随时联系</p>
+    </div>
+
+    <section>
+        <div class="section-inner">
+            <a href="cloude.html" class="back-home">← 返回主页</a>
+
+            <div class="contact-list">
+                <!-- 邮箱 -->
+                <div class="contact-item">
+                    <div class="c-icon">📧</div>
+                    <div class="c-info">
+                        <h3>电子邮箱</h3>
+                        <p class="val">3477782775@qq.com</p>
+                        <p class="tip">工作日24小时内回复 · 欢迎发送项目资料</p>
+                    </div>
+                    <button class="copy-btn" onclick="copyText(this, '3477782775@qq.com')">复制</button>
+                </div>
+
+                <!-- 电话 -->
+                <div class="contact-item">
+                    <div class="c-icon">📱</div>
+                    <div class="c-info">
+                        <h3>联系电话</h3>
+                        <p class="val">18856446671</p>
+                        <p class="tip">工作日 9:00 - 18:00 可接听</p>
+                    </div>
+                    <button class="copy-btn" onclick="copyText(this, '18856446671')">复制</button>
+                </div>
+
+                <!-- 微信 -->
+                <div class="contact-item">
+                    <div class="c-icon">💬</div>
+                    <div class="c-info">
+                        <h3>微信</h3>
+                        <p class="val">keke-ovo-keke</p>
+                        <p class="tip">添加请备注"造价咨询"</p>
+                    </div>
+                    <button class="copy-btn" onclick="copyText(this, 'keke-ovo-keke')">复制</button>
+                </div>
+            </div>
+
+            <!-- 微信二维码 -->
+            <div class="qr-section">
+                <h3>微信扫码添加</h3>
+                <div class="qr-box">📱</div>
+                <p style="color:#999;font-size:0.85rem;margin-top:12px;">请将二维码图片替换为此处</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="page-footer">
+        <p>© 2026 李东轩 · 造价工程师个人主页  |  <a href="cloude.html" style="color:rgba(255,255,255,0.7);">返回主页</a></p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('nav').classList.toggle('open');
+        }
+
+        function copyText(btn, text) {
+            navigator.clipboard.writeText(text).then(() => {
+                btn.textContent = '已复制 ✓';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.textContent = '复制';
+                    btn.classList.remove('copied');
+                }, 2000);
+            }).catch(() => {
+                // Fallback
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                btn.textContent = '已复制 ✓';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.textContent = '复制';
+                    btn.classList.remove('copied');
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>

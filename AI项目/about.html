@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人介绍 - 李东轩</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+            color: #2c3e50; background: #f8f9fa; line-height: 1.8;
+        }
+        a { text-decoration: none; color: inherit; }
+
+        /* Navbar */
+        .navbar {
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+            background: rgba(255,255,255,0.95); backdrop-filter: blur(10px);
+            box-shadow: 0 1px 12px rgba(0,0,0,0.08);
+        }
+        .navbar .inner {
+            max-width: 1200px; margin: 0 auto;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 16px 24px;
+        }
+        .navbar .logo { font-size: 1.3rem; font-weight: 700; color: #1a5276; letter-spacing: 1px; }
+        .navbar nav { display: flex; gap: 32px; }
+        .navbar nav a {
+            font-size: 0.95rem; font-weight: 500; color: #555;
+            padding: 6px 0; border-bottom: 2px solid transparent;
+            transition: all 0.25s;
+        }
+        .navbar nav a:hover, .navbar nav a.active { color: #1a5276; border-bottom-color: #1a5276; }
+        .menu-toggle { display: none; font-size: 1.6rem; cursor: pointer; color: #1a5276; background: none; border: none; }
+
+        /* Page Header */
+        .page-header {
+            padding: 120px 24px 60px;
+            background: linear-gradient(135deg, #0b1e33 0%, #1a5276 100%);
+            text-align: center; color: #fff;
+        }
+        .page-header h1 { font-size: 2.5rem; font-weight: 700; margin-bottom: 8px; }
+        .page-header p { font-size: 1.1rem; opacity: 0.8; }
+
+        /* Section */
+        section { padding: 80px 24px; }
+        .section-inner { max-width: 1000px; margin: 0 auto; }
+        .section-label {
+            display: inline-block; font-size: 0.85rem; font-weight: 600; letter-spacing: 3px;
+            color: #1a5276; text-transform: uppercase; margin-bottom: 8px;
+        }
+        .section-title { font-size: 2rem; font-weight: 700; margin-bottom: 36px; color: #1a1a2e; }
+
+        /* About Detail */
+        .about-detail { background: #fff; }
+        .about-detail p { margin-bottom: 20px; color: #555; font-size: 1.05rem; text-indent: 2em; }
+        .highlight-box {
+            background: #f0f4f8; border-left: 4px solid #1a5276;
+            padding: 24px 32px; border-radius: 0 12px 12px 0; margin: 32px 0;
+        }
+        .highlight-box h3 { color: #1a5276; margin-bottom: 8px; font-size: 1.1rem; }
+        .highlight-box p { color: #555; text-indent: 0; font-size: 0.98rem; }
+
+        /* Certifications */
+        .cert-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 24px; }
+        .cert-card {
+            background: #fff; border: 1px solid #e8ecf1; border-radius: 12px;
+            padding: 28px; text-align: center; transition: all 0.3s;
+        }
+        .cert-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+        .cert-card .icon { font-size: 2.5rem; margin-bottom: 12px; }
+        .cert-card h4 { font-size: 1rem; color: #1a1a2e; margin-bottom: 6px; }
+        .cert-card p { font-size: 0.85rem; color: #888; text-indent: 0; }
+
+        /* Service */
+        .service-list { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .service-item {
+            background: #f8f9fa; padding: 24px 28px; border-radius: 10px;
+            display: flex; gap: 16px; align-items: flex-start; transition: all 0.3s;
+        }
+        .service-item:hover { background: #eef2f7; transform: translateX(4px); }
+        .service-item .s-icon { font-size: 2rem; flex-shrink: 0; }
+        .service-item h4 { font-size: 1rem; color: #1a1a2e; margin-bottom: 4px; }
+        .service-item p { font-size: 0.9rem; color: #777; text-indent: 0; margin: 0; }
+
+        /* Footer */
+        .page-footer {
+            text-align: center; padding: 40px 24px; background: #0b1e33; color: rgba(255,255,255,0.5);
+            font-size: 0.85rem;
+        }
+
+        /* Back link */
+        .back-link {
+            display: inline-flex; align-items: center; gap: 6px; color: #1a5276;
+            font-weight: 600; margin-bottom: 16px; transition: all 0.25s;
+        }
+        .back-link:hover { gap: 10px; color: #0d3b5e; }
+
+        @media (max-width: 768px) {
+            .navbar nav { display: none; flex-direction: column; position: absolute;
+                top: 100%; left: 0; right: 0; background: #fff; padding: 16px 24px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.1); gap: 16px;
+            }
+            .navbar nav.open { display: flex; }
+            .menu-toggle { display: block; }
+            .cert-grid { grid-template-columns: 1fr; }
+            .service-list { grid-template-columns: 1fr; }
+            .page-header h1 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="inner">
+            <a href="cloude.html" class="logo">🏗️ 李东轩</a>
+            <button class="menu-toggle" onclick="toggleMenu()" aria-label="菜单">☰</button>
+            <nav id="nav">
+                <a href="cloude.html">首页</a>
+                <a href="about.html" class="active">个人介绍</a>
+                <a href="cloude.html#skills">专业技能</a>
+                <a href="cloude.html#experience">工作经历</a>
+                <a href="cloude.html#contact">联系方式</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1>个人介绍</h1>
+        <p>了解更多关于我的专业背景与执业理念</p>
+    </div>
+
+    <!-- 详细介绍 -->
+    <section class="about-detail">
+        <div class="section-inner">
+            <span class="section-label">About Me</span>
+            <h2 class="section-title">关于我</h2>
+            <p>
+                我是<strong>李东轩</strong>，一名资深造价工程师，拥有<strong>10年以上</strong>工程造价从业经验。
+                自工程管理专业毕业后，我先后在建筑设计院、建设集团及造价咨询公司工作，
+                积累了从项目前期估算到竣工结算的全过程造价管理经验。
+            </p>
+            <p>
+                我的专业领域涵盖<strong>土建工程</strong>与<strong>电气安装工程</strong>两大方向。
+                在土建方面，擅长建筑结构、装饰装修的工程量计算与清单编制；
+                在电气方面，精通强电系统、弱电智能化、消防电气的造价编制与成本控制。
+            </p>
+
+            <div class="highlight-box">
+                <h3>💡 执业理念</h3>
+                <p>
+                    "精准是造价工作的生命线，诚信是工程师的立身之本。"
+                    在每一个项目中，我始终坚持数据说话、规范为准，
+                    力求通过精细化的成本管理为客户创造最大价值。
+                </p>
+            </div>
+
+            <p>
+                多年来，我累计参与了<strong>50余个</strong>大型工程项目，涵盖商业综合体、高层住宅、
+                工业厂房、市政配套等多种类型，总造价规模超过<strong>30亿元</strong>。
+                熟练运用广联达、鲁班、斯维尔等主流造价软件，
+                同时熟悉BIM技术在造价管理中的应用。
+            </p>
+        </div>
+    </section>
+
+    <!-- 资格证书 -->
+    <section style="background:#fff;">
+        <div class="section-inner">
+            <span class="section-label">Certifications</span>
+            <h2 class="section-title">资格证书</h2>
+            <div class="cert-grid">
+                <div class="cert-card">
+                    <div class="icon">📜</div>
+                    <h4>国家注册造价工程师</h4>
+                    <p>住房和城乡建设部颁发</p>
+                </div>
+                <div class="cert-card">
+                    <div class="icon">🎓</div>
+                    <h4>工程管理学士学位</h4>
+                    <p>全日制本科 · 工程管理专业</p>
+                </div>
+                <div class="cert-card">
+                    <div class="icon">🔰</div>
+                    <h4>中级工程师职称</h4>
+                    <p>建筑工程方向</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 服务范围 -->
+    <section>
+        <div class="section-inner">
+            <span class="section-label">Services</span>
+            <h2 class="section-title">服务范围</h2>
+            <div class="service-list">
+                <div class="service-item">
+                    <div class="s-icon">📋</div>
+                    <div>
+                        <h4>工程量清单编制</h4>
+                        <p>依据国标清单规范，精确编制招标工程量清单及控制价</p>
+                    </div>
+                </div>
+                <div class="service-item">
+                    <div class="s-icon">💰</div>
+                    <div>
+                        <h4>投标报价分析</h4>
+                        <p>提供专业的投标报价策略分析与成本测算服务</p>
+                    </div>
+                </div>
+                <div class="service-item">
+                    <div class="s-icon">📊</div>
+                    <div>
+                        <h4>全过程造价管理</h4>
+                        <p>从投资估算到竣工结算的全生命周期成本管控</p>
+                    </div>
+                </div>
+                <div class="service-item">
+                    <div class="s-icon">🔍</div>
+                    <div>
+                        <h4>工程结算审核</h4>
+                        <p>严格依据合同及规范，确保工程结算的准确与公正</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="page-footer">
+        <p>© 2026 李东轩 · 造价工程师个人主页</p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('nav').classList.toggle('open');
+        }
+    </script>
+</body>
+</html>

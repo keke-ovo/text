@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>专业技能 - 李东轩</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+            color: #2c3e50; background: #f8f9fa; line-height: 1.8;
+        }
+        a { text-decoration: none; color: inherit; }
+
+        /* Navbar */
+        .navbar {
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+            background: rgba(255,255,255,0.95); backdrop-filter: blur(10px);
+            box-shadow: 0 1px 12px rgba(0,0,0,0.08);
+        }
+        .navbar .inner {
+            max-width: 1200px; margin: 0 auto;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 16px 24px;
+        }
+        .navbar .logo { font-size: 1.3rem; font-weight: 700; color: #1a5276; letter-spacing: 1px; }
+        .navbar nav { display: flex; gap: 32px; }
+        .navbar nav a {
+            font-size: 0.95rem; font-weight: 500; color: #555;
+            padding: 6px 0; border-bottom: 2px solid transparent;
+            transition: all 0.25s;
+        }
+        .navbar nav a:hover, .navbar nav a.active { color: #1a5276; border-bottom-color: #1a5276; }
+        .menu-toggle { display: none; font-size: 1.6rem; cursor: pointer; color: #1a5276; background: none; border: none; }
+
+        /* Page Header */
+        .page-header {
+            padding: 120px 24px 60px;
+            background: linear-gradient(135deg, #0b1e33 0%, #1a5276 100%);
+            text-align: center; color: #fff;
+        }
+        .page-header h1 { font-size: 2.5rem; font-weight: 700; margin-bottom: 8px; }
+        .page-header p { font-size: 1.1rem; opacity: 0.8; }
+
+        /* Section */
+        section { padding: 80px 24px; }
+        .section-inner { max-width: 1000px; margin: 0 auto; }
+        .section-label {
+            display: inline-block; font-size: 0.85rem; font-weight: 600; letter-spacing: 3px;
+            color: #1a5276; text-transform: uppercase; margin-bottom: 8px;
+        }
+        .section-title { font-size: 2rem; font-weight: 700; margin-bottom: 36px; color: #1a1a2e; }
+
+        /* Skill Detail */
+        .skill-block {
+            background: #fff; border-radius: 16px; padding: 48px; margin-bottom: 36px;
+            box-shadow: 0 2px 16px rgba(0,0,0,0.04); position: relative; overflow: hidden;
+            transition: all 0.3s;
+        }
+        .skill-block:hover { transform: translateY(-4px); box-shadow: 0 8px 28px rgba(0,0,0,0.1); }
+        .skill-block::before {
+            content: ""; position: absolute; top: 0; left: 0; right: 0; height: 5px;
+        }
+        .skill-block.cost::before { background: linear-gradient(90deg, #e67e22, #f39c12); }
+        .skill-block.civil::before { background: linear-gradient(90deg, #2980b9, #3498db); }
+        .skill-block.elec::before { background: linear-gradient(90deg, #27ae60, #2ecc71); }
+        .skill-block .s-header { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+        .skill-block .s-icon { font-size: 3rem; }
+        .skill-block h3 { font-size: 1.5rem; color: #1a1a2e; }
+        .skill-block .s-desc { color: #555; font-size: 1rem; margin-bottom: 18px; line-height: 1.9; }
+
+        .skill-block ul { list-style: none; }
+        .skill-block ul li {
+            padding: 8px 0 8px 28px; color: #555; font-size: 0.95rem;
+            position: relative; border-bottom: 1px solid #f0f0f0;
+        }
+        .skill-block ul li::before {
+            content: "▸"; position: absolute; left: 0; color: #1a5276; font-size: 0.8rem;
+        }
+
+        /* Tools */
+        .tools-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 20px; }
+        .tool-tag {
+            background: #f0f4f8; padding: 14px 16px; border-radius: 10px;
+            text-align: center; font-size: 0.9rem; font-weight: 500; color: #1a5276;
+            transition: all 0.3s;
+        }
+        .tool-tag:hover { background: #1a5276; color: #fff; transform: translateY(-2px); }
+
+        /* Back link */
+        .back-home {
+            display: inline-flex; align-items: center; gap: 6px; color: #1a5276;
+            font-weight: 600; transition: all 0.25s; margin-bottom: 16px;
+        }
+        .back-home:hover { gap: 10px; color: #0d3b5e; }
+
+        /* Footer */
+        .page-footer {
+            text-align: center; padding: 40px 24px; background: #0b1e33; color: rgba(255,255,255,0.5);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .navbar nav { display: none; flex-direction: column; position: absolute;
+                top: 100%; left: 0; right: 0; background: #fff; padding: 16px 24px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.1); gap: 16px;
+            }
+            .navbar nav.open { display: flex; }
+            .menu-toggle { display: block; }
+            .page-header h1 { font-size: 1.8rem; }
+            .skill-block { padding: 28px; }
+            .tools-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="inner">
+            <a href="cloude.html" class="logo">🏗️ 李东轩</a>
+            <button class="menu-toggle" onclick="toggleMenu()" aria-label="菜单">☰</button>
+            <nav id="nav">
+                <a href="cloude.html">首页</a>
+                <a href="about.html">个人介绍</a>
+                <a href="skills.html" class="active">专业技能</a>
+                <a href="experience.html">工作经历</a>
+                <a href="contact.html">联系方式</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1>专业技能</h1>
+        <p>十年磨一剑 · 专业造价领域全覆盖</p>
+    </div>
+
+    <!-- 工程造价 -->
+    <section>
+        <div class="section-inner">
+            <a href="cloude.html" class="back-home">← 返回主页</a>
+            <div class="skill-block cost">
+                <div class="s-header">
+                    <div class="s-icon">📐</div>
+                    <h3>工程造价</h3>
+                </div>
+                <p class="s-desc">
+                    工程造价是我的核心专业领域，具备从项目前期到竣工结算的全过程造价管理能力。精通国标《建设工程工程量清单计价规范》(GB50500)，熟悉各地区计价定额及取费标准。
+                </p>
+                <ul>
+                    <li>工程量清单编制与招标控制价确定</li>
+                    <li>投标报价策略分析与商务标编制</li>
+                    <li>施工阶段进度款审核与变更签证管理</li>
+                    <li>竣工结算编制与审核</li>
+                    <li>投资估算与设计概算编制</li>
+                    <li>全过程造价咨询与成本优化</li>
+                </ul>
+            </div>
+
+            <!-- 土建工程 -->
+            <div class="skill-block civil">
+                <div class="s-header">
+                    <div class="s-icon">🏗️</div>
+                    <h3>土建工程</h3>
+                </div>
+                <p class="s-desc">
+                    擅长建筑、结构、装饰装修工程的全方位造价管理。涵盖住宅小区、商业综合体、工业厂房、公共建筑等多种建筑类型，对钢筋混凝土结构、钢结构、砌体结构等均有丰富的造价经验。
+                </p>
+                <ul>
+                    <li>建筑工程：基础土方、主体结构、屋面防水等造价编制</li>
+                    <li>装饰装修：内外墙装饰、楼地面、天棚吊顶等精装修造价</li>
+                    <li>钢结构工程：工业厂房、大跨度结构的造价分析与编制</li>
+                    <li>基坑支护与降水工程专项造价</li>
+                    <li>模板与脚手架等措施项目费用计算</li>
+                    <li>熟悉各类建筑材料市场价格及价格走势</li>
+                </ul>
+            </div>
+
+            <!-- 电气安装 -->
+            <div class="skill-block elec">
+                <div class="s-header">
+                    <div class="s-icon">⚡</div>
+                    <h3>电气安装</h3>
+                </div>
+                <p class="s-desc">
+                    精通建筑电气安装工程各系统的造价编制与成本控制，涵盖强电、弱电、消防电气及智能化系统。熟悉高低压配电、照明、防雷接地、火灾报警、综合布线等各系统的材料设备选型与市场行情。
+                </p>
+                <ul>
+                    <li>强电系统：变配电、动力照明、防雷接地工程造价</li>
+                    <li>弱电系统：综合布线、安防监控、门禁对讲等智能化造价</li>
+                    <li>消防电气：火灾自动报警、应急照明、消防联动控制系统</li>
+                    <li>电气设备材料市场询价与价格数据库维护</li>
+                    <li>电缆桥架、配管配线工程量精准计算</li>
+                    <li>与土建、水暖专业交叉部分的造价协调</li>
+                </ul>
+            </div>
+
+            <!-- 软件工具 -->
+            <span class="section-label">Tools</span>
+            <h2 class="section-title">熟练工具</h2>
+            <div class="tools-grid">
+                <div class="tool-tag">📊 广联达</div>
+                <div class="tool-tag">🏗️ 鲁班软件</div>
+                <div class="tool-tag">📐 斯维尔</div>
+                <div class="tool-tag">📋 宏业清单</div>
+                <div class="tool-tag">📈 Excel 高级应用</div>
+                <div class="tool-tag">🏢 BIM 造价管理</div>
+                <div class="tool-tag">💻 CAD 看图算量</div>
+                <div class="tool-tag">📑 同望造价</div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="page-footer">
+        <p>© 2026 李东轩 · 造价工程师个人主页  |  <a href="cloude.html" style="color:rgba(255,255,255,0.7);">返回主页</a></p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('nav').classList.toggle('open');
+        }
+    </script>
+</body>
+</html>
